@@ -14,3 +14,15 @@ A multi-tenant document knowledge platform: upload documents, organize them, sea
 | 6. Production | Rate limiting, cost tracking, observability, CI/CD |
 
 Built with FastAPI, PostgreSQL, SQLAlchemy and Docker. The detailed roadmap and progress are in [CLAUDE.md](CLAUDE.md).
+
+
+docker compose up --build
+docker compose logs -f api   # watch API logs
+docker compose down          # stop, keep data
+docker compose down -v       # stop and DELETE all database data
+uv run alembic upgrade head  # apply database migrations
+uv run alembic revision --autogenerate -m "create users"   # write the migration
+uv run alembic upgrade head                                # apply it
+uv run alembic downgrade -1                                # undo the last one
+uv add --dev pytest pytest-asyncio
+uv run pytest -v
